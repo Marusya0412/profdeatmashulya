@@ -84,8 +84,50 @@ void showMenu() {
     cout << "1. Добавить экзамен\n";
     cout << "2. Указать часы учёбы в день\n";
     cout << "3. Показать все экзамены\n";
-    cout << "0. Выход\n";
+    cout << "4. Построить расписание\n";cout << "0. Выход\n";
     cout << "Выбор: ";
+}
+void buildSchedule() {
+    if (exams.empty() || dailyHours == 0) {
+        cout << "\nСначала добавь экзамены и укажи часы в день.\n";
+        return;
+    }
+
+    recalculateAll();
+    cout << "\n=== Расписание (ближайшие дни) ===\n";
+
+    vector<Exam> sorted = exams;
+    sort(sorted.begin(), sorted.end(), [](const Exam& a, const Exam& b) {
+        return a.estimatedHours > b.estimatedHours;
+    });
+
+    int day = 1;
+    int remainingHours = 0;
+    for (auto& e : sorted) remainingHours += e.estimatedHours;
+
+    while (remainingHours > 0 && day <= 14) {
+        cout << "День " << day << ": ";
+        int hoursLeftToday = dailyHours;
+        bool somethingPlanned = false;
+
+        for (auto& e : sorted) {
+            if (e.estimatedHours <= 0) continue;
+            int take = min(e.estimatedHours, hoursLeftToday);
+            if (take > 0) {
+                cout << e.name << " " << take << " ч";
+                if (hoursLeftToday - take > 0) cout << ", ";
+                e.estimatedHours -= take;
+                hoursLeftToday -= take;
+                remainingHours -= take;
+                somethingPlanned = true;
+            }
+            if (hoursLeftToday <= 0) break;
+        }
+        if (!somethingPlanned) break;
+        cout << "\n";
+        day++;
+    }
+    cout << "\n";
 }
 int main() {
     cout << "Добро пожаловать в планировщик подготовки к экзаменам!\n";
@@ -99,7 +141,7 @@ int main() {
             case 1: addExam(); break;
             case 2: setDailyHours(); break;
             case 3: showExams(); break;
-            case 0: cout << "До свидания!\n"; break;
+            case 4: buildSchedule(); break;case 0: cout << "До свидания!\n"; break;
             default: cout << "Неверный выбор.\n";
         }
     } while (choice != 0);
