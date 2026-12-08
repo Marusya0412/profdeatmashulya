@@ -129,6 +129,37 @@ void buildSchedule() {
     }
     cout << "\n";
 }
+void checkEnoughTime() {
+    if (exams.empty() || dailyHours == 0) {
+        cout << "\nСначала добавь экзамены и укажи часы.\n";
+        return;
+    }
+
+    recalculateAll();
+    cout << "\n=== Хватит ли времени? ===\n";
+
+    int totalNeeded = 0;
+    for (const auto& e : exams) totalNeeded += e.estimatedHours;
+
+    int available = dailyHours * 30; // упрощённо: 30 дней до сессии
+    cout << "Всего нужно примерно: " << totalNeeded << " часов\n";
+    cout << "При " << dailyHours << " ч/день за 30 дней можно выделить: " << available << " часов\n\n";
+
+    if (totalNeeded <= available) {
+        cout << "В целом времени хватает.\n";
+    } else {
+        cout << "Времени не хватает на " << (totalNeeded - available) << " часов.\n";
+    }
+
+    cout << "\nПо экзаменам:\n";
+    for (const auto& e : exams) {
+        cout << "- " << e.name << ": нужно " << e.estimatedHours << " ч";
+        if (e.estimatedHours > dailyHours * 10) {
+            cout << "  <- может не хватить";
+        }
+        cout << "\n";
+    }
+}
 int main() {
     cout << "Добро пожаловать в планировщик подготовки к экзаменам!\n";
 
@@ -141,7 +172,7 @@ int main() {
             case 1: addExam(); break;
             case 2: setDailyHours(); break;
             case 3: showExams(); break;
-            case 4: buildSchedule(); break;case 0: cout << "До свидания!\n"; break;
+            case 4: buildSchedule(); break;            case 5: checkEnoughTime(); break; case 0:     cout << "5. Хватит ли времени?\n"; cout << "До свидания!\n"; break;
             default: cout << "Неверный выбор.\n";
         }
     } while (choice != 0);
