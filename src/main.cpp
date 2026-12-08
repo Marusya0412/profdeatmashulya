@@ -69,22 +69,40 @@ void showExams() {
         return;
     }
     cout << "\n=== Твои экзамены ===\n";
-    cout << left << setw(20) << "Название"
-         << setw(12) << "Дата"
-         << setw(10) << "Сложн."
-         << setw(12) << "Готовность"
-         << "Нужно часов\n";
-    cout << string(66, '-') << "\n";
-    for (const auto& e : exams) {
-        cout << left << setw(20) << e.name
-             << setw(12) << e.date
-             << setw(10) << e.difficulty
-             << setw(12) << (to_string(e.readiness) + "%")
-             << e.estimatedHours << "\n";
+    for (size_t i = 0; i < exams.size(); i++) {
+        const Exam& e = exams[i];
+        cout << (i + 1) << ". " << e.name
+             << " | дата: " << e.date
+             << " | сложность: " << e.difficulty << "/5"
+             << " | готовность: " << e.readiness << "%"
+             << " | нужно часов: " << e.estimatedHours << "\n";
     }
-}
 
+}
+void showMenu() {
+    cout << "\n========== Планировщик экзаменов ==========\n";
+    cout << "1. Добавить экзамен\n";
+    cout << "2. Указать часы учёбы в день\n";
+    cout << "3. Показать все экзамены\n";
+    cout << "0. Выход\n";
+    cout << "Выбор: ";
+}
 int main() {
-    cout << "Планировщик экзаменов" << endl;
+    cout << "Добро пожаловать в планировщик подготовки к экзаменам!\n";
+
+    int choice;
+    do {
+        showMenu();
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addExam(); break;
+            case 2: setDailyHours(); break;
+            case 3: showExams(); break;
+            case 0: cout << "До свидания!\n"; break;
+            default: cout << "Неверный выбор.\n";
+        }
+    } while (choice != 0);
+
     return 0;
 }
