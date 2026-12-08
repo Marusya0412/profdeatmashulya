@@ -217,7 +217,11 @@ int main() {
     do {
         showMenu();
         cin >> choice;
-
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = -1;
+        }
         switch (choice) {
             case 1: addExam(); break;
             case 2: setDailyHours(); break;
