@@ -56,6 +56,34 @@ void addExam() {
     exams.push_back(e);
     cout << "Экзамен добавлен. Нужно примерно " << e.estimatedHours << " часов.\n";
 }
+void setDailyHours() {
+    cout << "\nСколько часов в день ты можешь учиться? ";
+    cin >> dailyHours;
+    if (dailyHours < 1) dailyHours = 1;
+    cout << "Установлено: " << dailyHours << " ч/день\n";
+}
+
+void showExams() {
+    if (exams.empty()) {
+        cout << "\nСписок экзаменов пуст.\n";
+        return;
+    }
+    cout << "\n=== Твои экзамены ===\n";
+    cout << left << setw(20) << "Название"
+         << setw(12) << "Дата"
+         << setw(10) << "Сложн."
+         << setw(12) << "Готовность"
+         << "Нужно часов\n";
+    cout << string(66, '-') << "\n";
+    for (const auto& e : exams) {
+        cout << left << setw(20) << e.name
+             << setw(12) << e.date
+             << setw(10) << e.difficulty
+             << setw(12) << (to_string(e.readiness) + "%")
+             << e.estimatedHours << "\n";
+    }
+}
+
 int main() {
     cout << "Планировщик экзаменов" << endl;
     return 0;
