@@ -29,7 +29,33 @@ void recalculateAll() {
         e.estimatedHours = calculateHours(e.difficulty, e.readiness);
     }
 }
+void addExam() {
+    Exam e;
+    cout << "\nНазвание экзамена: ";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    getline(cin, e.name);
 
+    cout << "Дата (ДД.ММ.ГГГГ): ";
+    getline(cin, e.date);
+
+    cout << "Сложность (1-5): ";
+    cin >> e.difficulty;
+    while (e.difficulty < 1 || e.difficulty > 5) {
+        cout << "Введите число от 1 до 5: ";
+        cin >> e.difficulty;
+    }
+
+    cout << "Текущая готовность (%): ";
+    cin >> e.readiness;
+    while (e.readiness < 0 || e.readiness > 100) {
+        cout << "Введите число от 0 до 100: ";
+        cin >> e.readiness;
+    }
+
+    e.estimatedHours = calculateHours(e.difficulty, e.readiness);
+    exams.push_back(e);
+    cout << "Экзамен добавлен. Нужно примерно " << e.estimatedHours << " часов.\n";
+}
 int main() {
     cout << "Планировщик экзаменов" << endl;
     return 0;
