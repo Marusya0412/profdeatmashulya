@@ -84,7 +84,7 @@ void showMenu() {
     cout << "1. Добавить экзамен\n";
     cout << "2. Указать часы учёбы в день\n";
     cout << "3. Показать все экзамены\n";
-    cout << "4. Построить расписание\n";cout << "0. Выход\n";
+    cout << "4. Построить расписание\n";cout << "0. Выход\n"; cout << "6. Что делать сегодня\n";
     cout << "Выбор: ";
 }
 void buildSchedule() {
@@ -160,6 +160,29 @@ void checkEnoughTime() {
         cout << "\n";
     }
 }
+void whatToDoToday() {
+    if (exams.empty() || dailyHours == 0) {
+        cout << "\nСначала добавь экзамены и укажи часы.\n";
+        return;
+    }
+
+    recalculateAll();
+    auto it = max_element(exams.begin(), exams.end(),
+        [](const Exam& a, const Exam& b) {
+            return a.estimatedHours < b.estimatedHours;
+        });
+
+    if (it->estimatedHours <= 0) {
+        cout << "\nВсе экзамены уже хорошо подготовлены!\n";
+        return;
+    }
+
+    int hours = min(dailyHours, it->estimatedHours);
+    cout << "\n=== Что делать сегодня ===\n";
+    cout << "Рекомендация: " << it->name << " - " << hours << " часов\n";
+    cout << "Текущая готовность: " << it->readiness << "%\n";
+    cout << "Сложность: " << it->difficulty << "/5\n";
+}
 int main() {
     cout << "Добро пожаловать в планировщик подготовки к экзаменам!\n";
 
@@ -172,7 +195,7 @@ int main() {
             case 1: addExam(); break;
             case 2: setDailyHours(); break;
             case 3: showExams(); break;
-            case 4: buildSchedule(); break;            case 5: checkEnoughTime(); break; case 0:     cout << "5. Хватит ли времени?\n"; cout << "До свидания!\n"; break;
+            case 4: buildSchedule(); break; case 5: checkEnoughTime(); break; case 6: whatToDoToday(); break; case 0: cout << "5. Хватит ли времени?\n"; cout << "До свидания!\n"; break;
             default: cout << "Неверный выбор.\n";
         }
     } while (choice != 0);
