@@ -84,7 +84,7 @@ void showMenu() {
     cout << "1. Добавить экзамен\n";
     cout << "2. Указать часы учёбы в день\n";
     cout << "3. Показать все экзамены\n";
-    cout << "4. Построить расписание\n";cout << "0. Выход\n"; cout << "6. Что делать сегодня\n";
+    cout << "4. Построить расписание\n"; cout << "7. Обновить готовность\n"; cout  <<  "0. Выход\n"; cout << "6. Что делать сегодня\n";
     cout << "Выбор: ";
 }
 void buildSchedule() {
@@ -183,6 +183,33 @@ void whatToDoToday() {
     cout << "Текущая готовность: " << it->readiness << "%\n";
     cout << "Сложность: " << it->difficulty << "/5\n";
 }
+void updateProgress() {
+    if (exams.empty()) {
+        cout << "\nСписок экзаменов пуст.\n";
+        return;
+    }
+
+    showExams();
+    cout << "\nВведите номер экзамена (начиная с 1): ";
+    int idx;
+    cin >> idx;
+    if (idx < 1 || idx > (int)exams.size()) {
+        cout << "Неверный номер.\n";
+        return;
+    }
+
+    Exam& e = exams[idx - 1];
+    cout << "Текущая готовность " << e.name << ": " << e.readiness << "%\n";
+    cout << "Новая готовность (%): ";
+    int newReady;
+    cin >> newReady;
+    if (newReady < 0) newReady = 0;
+    if (newReady > 100) newReady = 100;
+
+    e.readiness = newReady;
+    e.estimatedHours = calculateHours(e.difficulty, e.readiness);
+    cout << "Обновлено. Теперь нужно примерно " << e.estimatedHours << " часов.\n";
+}
 int main() {
     cout << "Добро пожаловать в планировщик подготовки к экзаменам!\n";
 
@@ -195,7 +222,7 @@ int main() {
             case 1: addExam(); break;
             case 2: setDailyHours(); break;
             case 3: showExams(); break;
-            case 4: buildSchedule(); break; case 5: checkEnoughTime(); break; case 6: whatToDoToday(); break; case 0: cout << "5. Хватит ли времени?\n"; cout << "До свидания!\n"; break;
+            case 4: buildSchedule(); break; case 5: checkEnoughTime(); break; case 6: whatToDoToday(); break;case 7: updateProgress(); break; case 0: cout << "5. Хватит ли времени?\n"; cout << "До свидания!\n"; break;
             default: cout << "Неверный выбор.\n";
         }
     } while (choice != 0);
